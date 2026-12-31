@@ -67,14 +67,16 @@ header .stat{background:none;padding:0;font:400 15px Saira,sans-serif}header but
 <main>
   <div id="stage">
     <canvas id="c" aria-label="Oyun haritası"></canvas>
-    <div id="zoom"><button id="box" aria-pressed="false" title="Toplu seçim" aria-label="Toplu seçim"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/></svg></button><button id="zin" aria-label="Yakınlaştır">+</button><button id="zout" aria-label="Uzaklaştır">−</button></div>
+    <div id="zoom"><button id="box" aria-pressed="false" title="Toplu seçim" aria-label="Toplu seçim"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 3" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/></svg></button><button id="zin" aria-label="Yakınlaştır">+</button><button id="zout" aria-label="Uzaklaştır">−</button><button id="sig" hidden aria-pressed="false" title="Müttefike sinyal ver (G)" aria-label="Müttefike sinyal ver"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><path d="M12 21v-8M8 21h8"/><circle cx="12" cy="10" r="2.2" fill="currentColor" stroke="none"/><path d="M7.8 14a6 6 0 0 1 0-8M16.2 14a6 6 0 0 0 0-8M4.8 17a10 10 0 0 1 0-14M19.2 17a10 10 0 0 0 0-14"/></svg></button></div>
     <div id="msg" role="status"></div>
+    <div id="toast" role="status" hidden></div>
+    <section id="bas" hidden aria-label="Başarımlar"><div class="top"><h2>Başarımlar</h2><button id="basX">Kapat</button></div><div id="btabs" role="tablist"></div><div id="blist"></div><p class="small">Başarımlar bu tarayıcıda saklanır. Site verilerini temizlerseniz silinir, başka cihazda görünmez.</p></section>
     <section id="sum" hidden aria-label="Maç özeti"><div class="top"><h2>Maç özeti</h2><button id="sumX">Haritayı göster</button></div><div id="sumBody"></div></section>
     <div id="chat" hidden><div id="chatLog" role="log" aria-live="polite"></div><div id="chatBox" hidden><div id="chatQuick"></div><form id="chatForm"><input id="chatIn" maxlength="140" autocomplete="off" placeholder="Mesaj yazın" aria-label="Mesaj"><button>Yolla</button></form></div><button id="chatBtn" aria-expanded="false">Sohbet</button></div>
     <div id="undo" hidden><span id="undoText"></span><button id="undoBtn" class="hot">Geri al</button></div>
     <div id="gelirbox" hidden><h2>Gelir</h2><dl id="gelir"></dl></div>
     <div id="offer" hidden><span id="offerText"></span><button id="yes" class="hot">Kabul et</button><button id="no">Reddet</button></div>
-    <section id="guide" hidden aria-label="Nasıl oynanır"><div class="top"><h2>Nasıl oynanır?</h2><button id="guideX">Kapat</button></div><div id="gtabs" role="tablist"></div><div id="gbody"></div></section>
+    <section id="guide" hidden aria-label="Nasıl oynanır"><div class="top"><h2>Nasıl oynanır?</h2><div class="line2"><button id="gBas">Başarımlar</button><button id="guideX">Kapat</button></div></div><div id="gtabs" role="tablist"></div><div id="gbody"></div></section>
     <section id="net" hidden aria-label="Arkadaşla oyna"><div class="top"><h2>Arkadaşla oyna</h2><button id="netX">Kapat</button></div>
       <p id="netNote" role="status"></p>
       <div id="netStart"><div><h3>Oda kurun</h3><p>Size bir bağlantı verilir, arkadaşınıza yollarsınız. Bağlantıya tıklayınca odanıza girer.</p><button id="hostBtn" class="hot">Oda kur</button></div>
@@ -98,6 +100,11 @@ footer>div{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 #orders button{line-height:1.1;padding:4px 8px}
 #list{position:absolute;inset:0;z-index:2;background:var(--panel);padding:16px;overflow:auto}#list>div:first-child{display:flex;justify-content:space-between;align-items:center}#list h2{font-size:30px}#list>p{color:var(--dim);margin:4px 0 14px}
 #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}#cards button{text-align:left;padding:14px;display:flex;flex-direction:column;gap:4px;align-items:flex-start;border-top:6px solid var(--c)}#cards b{font-size:22px;line-height:1.1}#cards span,#cards small{font:400 15px/1.35 Saira,sans-serif}#cards small{color:#ffe17a;margin-top:auto;padding-top:4px}
+#bas{position:absolute;inset:0;z-index:6;background:var(--panel);padding:16px clamp(16px,3vw,32px) 28px;overflow:auto}#bas .top{display:flex;justify-content:space-between;align-items:center;gap:12px}#bas h2{font-size:30px;line-height:1.05}#bas .small{font-size:14px;color:var(--dim);margin-top:20px;max-width:62ch}.line2{display:flex;gap:6px}
+#btabs{display:flex;border-bottom:2px solid var(--line);margin:10px 0 16px}#btabs button{background:none;border-radius:0;color:var(--dim);border-bottom:4px solid transparent;margin-bottom:-2px}#btabs button[aria-selected=true]{color:var(--ink);border-color:var(--hot)}#btabs small{font:400 14px Saira,sans-serif;margin-left:4px}
+#blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:18px 28px}#blist>div{display:grid;grid-template-columns:40px 1fr;gap:14px;color:var(--dim);font-size:15px;line-height:1.4}#blist b{display:block;font-size:20px;line-height:1.15;color:var(--ink)}#blist small{display:block;color:#ffe17a;font-size:14px;margin-top:2px}#blist .var{color:var(--ink)}
+#toast{position:absolute;left:12px;top:12px;z-index:7;display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--panel);border-radius:8px;padding:8px 18px 8px 12px;max-width:calc(100% - 24px);pointer-events:none;font-size:14px}#toast b{display:block;font-size:22px;line-height:1.1}
+#sig.sonuk{color:#7fa3a8}.net #set p,#set p{flex:1 1 100%!important;max-width:none!important;order:-1}
 #sum{position:absolute;inset:0;z-index:3;background:var(--panel);padding:16px clamp(16px,3vw,32px) 72px;overflow:auto}#sum .top{display:flex;justify-content:space-between;align-items:center;gap:12px}#sum h2{font-size:30px;line-height:1.05}#sum h3{font:700 21px/1.1 "Saira Condensed","Arial Narrow",sans-serif;margin:22px 0 8px}
 #sum .sonuc{font-size:19px;font-weight:600;margin-top:8px;max-width:60ch}#sum .skor{color:var(--dim);margin-top:4px}#sum .skor b{color:var(--ink);font-size:21px}
 #graf{position:relative}#graf svg{display:block;width:100%;height:clamp(200px,34vh,300px);touch-action:pan-y}#graf text{font:400 13px Saira,sans-serif;fill:var(--dim)}#graf text.ad{fill:var(--ink);font-weight:600}
@@ -128,6 +135,7 @@ label{color:var(--dim);font-size:15px}
     <div class="seg" id="maps" role="group" aria-label="Harita"><button data-m="1914">1914</button><button data-m="1936">1936</button><button data-m="r">Kurgusal</button></div>
     <button id="gorev">Görevler</button>
     <button id="online">Arkadaşla oyna</button>
+    <button id="basBtn">Başarımlar</button>
     <p id="pick"></p>
     <div class="seg" id="diff" role="group" aria-label="Zorluk"><button data-d="0">Kolay</button><button data-d="1">Normal</button><button data-d="2">Zor</button></div>
     <div class="seg" id="dur" role="group" aria-label="Oyun süresi" hidden><button data-n="10">10 dk</button><button data-n="20">20 dk</button><button data-n="30">30 dk</button></div>
@@ -375,7 +383,7 @@ function refuse(k){ // teklif neden reddedilir; boşsa kabul
   if(S.co&&(S.co.k===S.me||S.co.k===k))return 'Koalisyon savaşı sürerken olmaz.';
   if(S.hit[k]&&S.t-S.hit[k]<60)return NAT[k][0]+' son saldırınızı unutmadı. '+Math.ceil(60-S.t+S.hit[k])+' sn bekleyin.';
   if(power(k)>power(S.me)*CFG.ittifakGuc[S.diff])return NAT[k][0]+' sizi fazla zayıf buluyor.';return ''}
-function join(k){const a=S.me,yeni=()=>({guven:70,hedef:-1,hedefTill:0,yardim:0,ister:S.t+40});S.al[k]=yeni();S.offer=null;say(NAT[k][0]+' artık müttefikiniz.');
+function join(k){const a=S.me,yeni=()=>({guven:70,hedef:-1,hedefTill:0,yardim:0,ister:S.t+40});S.al[k]=yeni();S.offer=null;say1(S.me,'itt',1);say1(k,'itt',1);say(NAT[k][0]+' artık müttefikiniz.');
   if(isHum(k))tell(k,()=>{S.al[a]=yeni();S.offer=null;say(NAT[a][0]+' artık müttefikiniz.')})}
 function leave(k,why){const a=S.me;delete S.al[k];S.pact[pk(k,a)]=S.t+20;if(S.ask?.k===k)S.ask=null;say(why);if(isHum(k))tell(k,()=>{delete S.al[a];say(NAT[a][0]+' ittifakı bitirdi. 20 saniye daha barış var.')})}
 function trust(k,n){const a=S.al[k];if(!a)return;a.guven=Math.min(100,a.guven+n);if(a.guven<=0)leave(k,NAT[k][0]+' size güvenini yitirdi ve ittifaktan çıktı.')}
@@ -398,7 +406,7 @@ function bomb(o,a,b){if(M.cag!==1||!S.ha[a]||S.t<S.air[a]||S.own[a]!==o||S.own[b
 function blast(f){
   const q=f.b,o=S.own[q];f.hit=true;if(o===f.o||truce(f.o,o))return;
   if(S.ha[q]&&S.t>=S.air[q]&&Math.random()<.5){S.air[q]=S.t+10;f.p=2;tell(f.o,()=>say('Uçağınız '+M.name[q]+' üzerinde düşürüldü.'));return}
-  const n=tot(q)*CFG.bomba;say1(f.o,'old',n);say1(o,'kay',n);S.u[q]=S.u[q].map(v=>v*(1-CFG.bomba));S.sh[q]*=.5;const b=['fa','bu','li','ma','ha'].find(k=>S[k][q]>0);if(b)S[b][q]--;
+  const n=tot(q)*CFG.bomba;say1(f.o,'old',n);say1(o,'kay',n);say1(f.o,'bom',1);S.u[q]=S.u[q].map(v=>v*(1-CFG.bomba));S.sh[q]*=.5;const b=['fa','bu','li','ma','ha'].find(k=>S[k][q]>0);if(b)S[b][q]--;
   for(const k of new Set([f.o,o]))tell(k,()=>{pop({p:q,t:'−'+Math.round(n),big:1,bad:1});beep(90,.3)});tell(o,()=>say(M.name[q]+' bombalandı!'))}
 function fronts(k,hostile){ // her eyaletin cepheye uzaklığı ve en yakın cephe eyaleti
   const dist={},front={},Q=[];S.own.forEach((o,p)=>{if(o===k&&M.adj[p].some(hostile)){dist[p]=0;front[p]=p;Q.push(p)}});
@@ -413,7 +421,7 @@ function capture(p,o,u){
   say1(o,'al',1);say1(old,'ver',1);
   S.own[p]=o;S.u[p]=u;S.sh[p]=0;S.line[p]=-1;S.ha[p]=Math.max(0,S.ha[p]-1);S.bu[p]=Math.max(0,S.bu[p]-1);
   const k=S.cap.indexOf(p);
-  if(k>=0){if((isHum(o)||isHum(k))&&kayit().cap.length<40)kayit().cap.push({t:Math.round(S.t),k,o});S.cap[k]=-1;const loot=S.gold[k]*.5+50;S.gold[k]*=.5;S.gold[o]+=loot;tell(o,()=>{S.loot+=loot;pop({p,t:'+'+Math.round(loot),big:1})});
+  if(k>=0){say1(o,'tac',1);if((isHum(o)||isHum(k))&&kayit().cap.length<40)kayit().cap.push({t:Math.round(S.t),k,o});S.cap[k]=-1;const loot=S.gold[k]*.5+50;S.gold[k]*=.5;S.gold[o]+=loot;tell(o,()=>{S.loot+=loot;pop({p,t:'+'+Math.round(loot),big:1})});
     let m=-1;S.own.forEach((v,q)=>{if(v===k&&(m<0||tot(q)>tot(m)))m=q});S.cap[k]=m;
     tell(o,()=>say(NAT[k][0]+' başkenti düştü: +'+Math.round(loot)+' altın'));tell(k,()=>say('Başkentiniz düştü! Altınınızın yarısı gitti.'))}
   if(old>=0&&!isHum(old))both(()=>{if(S.al[old]&&count(old)&&!S.ask&&S.t>S.al[old].ister&&count(S.me)>2){S.al[old].ister=S.t+75;S.ask={k:old,foe:o,till:S.t+20}}});
@@ -469,7 +477,8 @@ const pop=o=>{if(side)NET.out.push({p:o});else pops.push({...o,at:performance.no
 let pops=[]; // eyaletlerin üstünde yükselen altın yazıları, 4 saniyelik geliri gösterir
 /* Maç kaydı: eyalet sayıları, insan oyuncuların kayıpları, en büyük savaş, düşen başkentler */
 const kayit=()=>S.st??={iv:5,g:[],h:{},big:null,cap:[]};
-const say1=(k,f,n)=>{if(isHum(k)){const h=kayit().h[k]??={al:0,ver:0,old:0,kay:0};h[f]+=n}};
+const say1=(k,f,n)=>{if(isHum(k)){const h=kayit().h[k]??={al:0,ver:0,old:0,kay:0};h[f]=(h[f]||0)+n}};
+function izle(){for(const k of S.o?[S.me,S.o.me]:[S.me]){say1(k,'tep',0);const h=kayit().h[k],n=count(k);h.tep=Math.max(h.tep,n);if(n>0&&n<=3&&h.tep>=8)h.dip=1}} // başarımlar için: en yüksek ve dibe düşme
 function ornek(zorla){const st=kayit(),l=st.g.at(-1);if(!zorla&&l&&S.t-l[0]<st.iv)return;st.g.push([Math.round(S.t),...NAT.map((_,k)=>count(k))]);if(st.g.length>240){st.g=st.g.filter((_,i)=>i%2===0);st.iv*=2}}
 function savas(a,q,A,D){ // birlikler çarpışmadan hemen önce çağrılır
   const o=S.own[q],na=sz(a.u),nd=sz(S.u[q]),la=A>D?na*D/A:na,ld=A>D?nd:nd*A/(D||1);say1(a.o,'kay',la);say1(a.o,'old',ld);say1(o,'kay',ld);say1(o,'old',la);
@@ -486,7 +495,7 @@ function step(dt){
   S.arm=S.arm.filter(a=>!a.done);
   for(const f of S.fly){f.p+=190*dt/Math.max(40,Math.hypot(M.cx[f.a]-M.cx[f.b],M.cy[f.a]-M.cy[f.b]));if(f.p>=1&&!f.hit)blast(f)}S.fly=S.fly.filter(f=>f.p<2);
   S.gen.forEach((n,k)=>{if(n.p===-2&&!S.arm.some(a=>a.o===k&&a.gen))killGen(k);else if(n.p===-1&&S.t>n.till&&S.cap[k]>=0)S.gen[k]={p:S.cap[k],till:0}});
-  const every=x=>Math.floor(S.t/x)>Math.floor((S.t-dt)/x);if(every(CFG.hatSure))both(runLines);if(every(1)){ornek();balance();both(allyTick)}if(S.phase!=='play')return;
+  const every=x=>Math.floor(S.t/x)>Math.floor((S.t-dt)/x);if(every(CFG.hatSure))both(runLines);if(every(1)){ornek();izle();balance();both(allyTick)}if(S.phase!=='play')return;
   for(let k=0;k<N;k++)if(k!==S.me&&!(S.o&&k===S.o.me&&NET.live)&&S.t>S.next[k]){S.next[k]=S.t+CFG.dusunme[S.diff]*(.7+Math.random()*.6);think(k)}
   both(()=>{if(S.offer&&(S.offer.till<S.t||!count(S.offer.k)))S.offer=null});
   if(S.o)return netCheck();
@@ -556,7 +565,7 @@ function draw(now){
     if(M.mt[p]&&V.s>.5)peaks(x-20,y);if(S.sh[p]>=1&&V.s>.5)ship(x+22,y+2,me?'#fff':NAT[S.own[p]]?.[1]||'#ccc',Math.floor(S.sh[p]));if(genAt(p)&&(big||me))general(x+17,y-15,me?'#fff':NAT[S.own[p]][1]);
     pill(x,y,sz(S.u[p]),me?'#fff':S.al[S.own[p]]?'#9ff0b8':pal(S.own[p])?'#ffc2e2':'#0a2b34',me||S.al[S.own[p]]||pal(S.own[p])?'#0a2b34':'#fff');if(big)icons(p,x,y+17);if(S.cap.includes(p))star(x,y-18,8)}
   for(const a of S.arm)troops(a);
-  for(const f of S.fly)plane(f);
+  for(const f of S.fly)plane(f);drawSigs(now);
   pops=pops.filter(o=>now-o.at<1500);g.font='700 17px "Saira Condensed",sans-serif';g.lineWidth=3.5;g.lineJoin='round';
   for(const o of pops){const k=Math.max(0,now-o.at)/1500;g.globalAlpha=1-k*k;const x=X(o.p)+16,y=Y(o.p)-10-k*22;g.strokeStyle='#0a2b34';g.fillStyle=o.bad?'#ff8a6e':'#ffe17a';if(o.big)g.font='700 26px "Saira Condensed",sans-serif';g.strokeText(o.t,x,y);g.fillText(o.t,x,y)}g.globalAlpha=1;
   if(drag?.box&&drag.moved){const x=Math.min(drag.sx,drag.x),y=Math.min(drag.sy,drag.y),w=Math.abs(drag.x-drag.sx),h=Math.abs(drag.y-drag.sy);
@@ -616,9 +625,9 @@ function ui(){
       const n=L.filter(p=>S.line[p]!==-1).length;st.hidden=!n;const one=n===1&&S.line[L.find(p=>S.line[p]!==-1)];txt(st.querySelector('small'),n>1?n+' hat':one>=0?'→ '+M.name[one]:'cepheye');
       fl.hidden=!ships;txt(fl.querySelector('small'),ships+' gemi');bo.hidden=!air.length;bo.disabled=!ready;txt(bo.querySelector('small'),ready?ready+' uçak hazır':wait+' sn')}}
   else{txt($('pname'),NAT[S.me][0]);txt($('pinfo'),'Bir eyaletinize dokunun ya da ondan hedefe sürükleyin.');$('gb').hidden=$('gt').hidden=$('gk').hidden=$('gr').hidden=$('ge').hidden=true}
-  overUI(over);chatUI();$('box').setAttribute('aria-pressed',boxMode);$('everywhere').hidden=grp.length>1;press('speed','s',speed);press('ratio','r',ratio);press('diff','d',S.diff);
+  overUI(over);chatUI();basarim();basUI();$('sig').hidden=!S.o||S.phase!=='play';$('sig').setAttribute('aria-pressed',mode==='sig');$('sig').classList.toggle('sonuk',!sigOk());$('box').setAttribute('aria-pressed',boxMode);$('everywhere').hidden=grp.length>1;press('speed','s',speed);press('ratio','r',ratio);press('diff','d',S.diff);
   const ask=S.co?.me==='ask';$('offer').hidden=!S.offer&&!S.ask&&!ask||S.phase!=='play';if(ask)txt($('offerText'),`${NAT[S.co.k][0]} haritanın yarısını geçti. Diğer devletler birleşiyor, koalisyona katılacak mısınız?${S.al[S.co.k]?' Katılırsanız onunla ittifakınız biter.':''}`);else if(S.ask)txt($('offerText'),`Müttefikiniz ${NAT[S.ask.k][0]} saldırı altında. ${CFG.yardimIstek} asker yollayacak mısınız? (${Math.max(0,Math.ceil(S.ask.till-S.t))} sn)`);else if(S.offer)txt($('offerText'),S.offer.al?`${NAT[S.offer.k][0]} size ittifak öneriyor.`:`${NAT[S.offer.k][0]} ${CFG.ateskesSure} saniyelik ateşkes öneriyor.`);
-  const tip=pick?on2?'':S.mis?'Hedefler sarı halkayla işaretli':'Devletinizi seçin':S.phase!=='play'?'':mode?{line:'Askerin sürekli gideceği eyaletinize dokunun.',fleet:'Filonun gideceği kıyı eyaletinize dokunun.',bomb:'Menzil içindeki düşman eyaletine dokunun.',joint:'Birlikte saldıracağınız devletin bir eyaletine dokunun.'}[mode]:speed===0?NET.role?NET.live?guest?'Arkadaşınız oyunu duraklattı. Emir verebilirsiniz.':'Duraklatıldı. İkiniz de emir verebilirsiniz.':'Arkadaşınızın bağlantısı koptu, bekleniyor.':'Duraklatıldı. Emir verebilirsiniz.':S.t<14?'Beyaz sayılar sizin askerleriniz. Komşu eyalete sürükleyin.':S.t<26?S.map==='r'?'Önce gri, bağımsız eyaletleri alın.':'Önce zayıf komşunuzu seçin, güçlülerle ateşkes yapın.':S.t<38?'Altınla içeride fabrika, sınırda sığınak kurun.':S.t<50?'Bir eyalete dokunup hangi askeri yetiştireceğini seçin.':S.t<64?'Uzaktaki eyaletlerinize “Cepheye ikmal” verin, asker kendiliğinden gitsin.':S.t<78?(matchMedia('(pointer:fine)').matches?'Boş bir yerden çekerek birden çok eyaletinizi seçin.':'Kesik kare düğmesiyle birden çok eyaletinizi seçin.'):'';
+  const tip=pick?on2?'':S.mis?'Hedefler sarı halkayla işaretli':'Devletinizi seçin':S.phase!=='play'?'':mode?{line:'Askerin sürekli gideceği eyaletinize dokunun.',fleet:'Filonun gideceği kıyı eyaletinize dokunun.',bomb:'Menzil içindeki düşman eyaletine dokunun.',joint:'Birlikte saldıracağınız devletin bir eyaletine dokunun.',sig:'Müttefikinize göstermek istediğiniz yere dokunun.'}[mode]:speed===0?NET.role?NET.live?guest?'Arkadaşınız oyunu duraklattı. Emir verebilirsiniz.':'Duraklatıldı. İkiniz de emir verebilirsiniz.':'Arkadaşınızın bağlantısı koptu, bekleniyor.':'Duraklatıldı. Emir verebilirsiniz.':S.t<14?'Beyaz sayılar sizin askerleriniz. Komşu eyalete sürükleyin.':S.t<26?S.map==='r'?'Önce gri, bağımsız eyaletleri alın.':'Önce zayıf komşunuzu seçin, güçlülerle ateşkes yapın.':S.t<38?'Altınla içeride fabrika, sınırda sığınak kurun.':S.t<50?'Bir eyalete dokunup hangi askeri yetiştireceğini seçin.':S.t<64?'Uzaktaki eyaletlerinize “Cepheye ikmal” verin, asker kendiliğinden gitsin.':S.t<78?(matchMedia('(pointer:fine)').matches?'Boş bir yerden çekerek birden çok eyaletinizi seçin.':'Kesik kare düğmesiyle birden çok eyaletinizi seçin.'):'';
   const m=performance.now()<saidTill?said:tip;{if(last5&&!S.arm.some(a=>last5.arms.includes(a.id)))last5=null;const u=last5&&last5.many&&S.phase==='play'&&performance.now()<last5.till;$('undo').hidden=!u;if(u)txt($('undoText'),last5.text)}txt($('msg'),m);$('msg').hidden=!m;
 }
 const clock=()=>`${S.t/60|0} dk ${Math.floor(S.t%60)} sn`;
@@ -660,11 +669,11 @@ const REHBER=[
   ['Ateşkes',`<p>${CFG.ateskesBedel} altına ${sec(CFG.ateskesSure)} barış. Sizden çok güçlü devletler reddedebilir.</p>`],
   ['İttifak',`<p>${CFG.ittifakBedel} altın, en çok ${CFG.ittifakEn} müttefik. Müttefikiniz size saldırmaz, istediğinizde asker yollar ve seçtiğiniz ortak hedefe yüklenir.</p><p>Yardım istemek güveni azaltır, yardım etmek artırır. Güven biterse ittifaktan çıkar.${M.win>=1?' Haritanın tamamını almak için sonunda ittifakı bitirmeniz gerekir.':''}</p>`],
   ['Koalisyon',`<p>Bir devlet haritanın ${yz(CFG.tehdit)} kadarını geçerse diğerleri ona karşı birleşir. Rakip geçerse katılıp katılmamayı siz seçersiniz. Siz geçerseniz bir süre herkes üstünüze gelir, müttefikleriniz hariç.</p>`],
-  ['Arkadaşla oyna','<p>Başlangıç ekranında <b>Arkadaşla oyna</b> deyip oda kurun ve bağlantıyı yollayın. Süre bitince iki oyuncudan daha çok eyaleti olan kazanır; bütün eyaletlerini kaybeden hemen yenilir.</p><p>Hızı odayı kuran belirler. Birbirinize ateşkes ve ittifak önerebilir, <b>Sohbet</b> düğmesinden yazışabilirsiniz. Mesajlar kaydedilmez.</p>'],
+  ['Arkadaşla oyna','<p>Başlangıç ekranında <b>Arkadaşla oyna</b> deyip oda kurun ve bağlantıyı yollayın. Süre bitince iki oyuncudan daha çok eyaleti olan kazanır; bütün eyaletlerini kaybeden hemen yenilir.</p><p>Hızı odayı kuran belirler. Birbirinize ateşkes ve ittifak önerebilir, <b>Sohbet</b> düğmesinden yazışabilirsiniz. Mesajlar kaydedilmez.</p><p><b>Sinyal:</b> Haritanın sağındaki sinyal düğmesine, sonra bir yere basın. Arkadaşınız orayı görür; bunun için müttefik olmanız gerekir.</p>'],
   ['Görevler','<p>Başlangıç ekranındaki <b>Görevler</b> düğmesinden süreli bir hedef seçebilirsiniz. Hedef şehirler sarı halkayla görünür.</p>']]],
  ['Kontroller',()=>{const k=l=>`<ul class="keys k">${l.map(([a,b])=>`<li><kbd>${a}</kbd><span>${b}</span></li>`).join('')}</ul>`;return[
   ['Fare',k([['Eyaletten çekme','Asker yolla'],['Boş yerden çekme','Birden çok eyalet seç'],['Shift ile çekme','Kendi toprağınızdan seçim başlat'],['Sağ tık','Seçilenleri oraya yolla'],['Sağ tuşla çekme','Haritayı kaydır'],['Tekerlek','Yakınlaştır']])],
-  ['Klavye',k([['Boşluk','Duraklat, sürdür'],['1, 2, 3','Askerin %25, %50 ya da hepsi gitsin'],['Ctrl+Z','Son gönderimi geri al'],['Ctrl+A','Bütün eyaletlerinizi seç'],['Esc','Seçimi bırak'],['Enter','Sohbeti aç (online)'],...BLD.map(b=>[b.tus,b.ad+' kur'+(b.k==='ha'?' (1936)':'')])])],
+  ['Klavye',k([['Boşluk','Duraklat, sürdür'],['1, 2, 3','Askerin %25, %50 ya da hepsi gitsin'],['Ctrl+Z','Son gönderimi geri al'],['Ctrl+A','Bütün eyaletlerinizi seç'],['Esc','Seçimi bırak'],['Enter','Sohbeti aç (online)'],['G','Müttefike sinyal ver (online)'],...BLD.map(b=>[b.tus,b.ad+' kur'+(b.k==='ha'?' (1936)':'')])])],
   ['Dokunmatik ekran',k([['Eyaletten çekme','Asker yolla'],['Boş yerden çekme','Haritayı kaydır'],['İki parmak','Yakınlaştır'],['Kesik kare düğmesi','Birden çok eyalet seç']])]]}]];
 let gt=0,wasSpeed=1;
 function guide(show){
@@ -722,6 +731,7 @@ function aim(p){ // ikmal hattı, filo ya da bomba hedefi
   else{const a=L.filter(a=>S.ha[a]&&S.t>=S.air[a]).find(a=>bomb(S.me,a,p));if(a===undefined)return say(own?'Kendi eyaletinizi seçtiniz.':truce(S.me,S.own[p])?'Bu devletle ateşkes var.':'Hedef menzil dışında.')}
   mode=null}
 cv.addEventListener('pointerup',e=>{P.delete(e.pointerId);const d=drag;drag=null;if(!d)return;const p=hit(d.x,d.y);
+  if(mode==='sig'&&S.phase==='play'){if(!d.moved){if(d.right)mode=null;else sigSend(d.x,d.y)}return ui()}
   if(mode&&S.phase==='play'){if(!d.moved&&!d.right&&p>=0){act('aim',p);if(NET.role==='client')mode=null}else if(d.right)mode=null;return ui()}
   if(S.phase==='pick'){if(!d.moved&&!S.mis&&p>=0&&S.own[p]>=0)netPick(S.own[p])}
   else if(S.phase==='play'){const mine=chosen();
@@ -775,14 +785,14 @@ function answer(ok){ // ekrandaki koalisyon, yardım ya da barış teklifine cev
   if(!ok){if(f.insan)tell(f.k,()=>say('Arkadaşınız teklifinizi kabul etmedi.'));else S.no[f.k]=S.t+60;return}
   if(f.al)join(f.k);else{peace(f.k);say(NAT[f.k][0]+' ile ateşkes başladı.');if(f.insan)tell(f.k,()=>say('Arkadaşınız ateşkesi kabul etti.'))}}
 on('yes',()=>act('evet'));on('no',()=>act('hayir'));
-addEventListener('keydown',e=>{if(!$('guide').hidden){if(e.key==='Escape')guide(false);return}
-  if(e.target.closest?.('button')&&e.key===' ')return;const bi=BLD.findIndex(b=>b.tus===e.key.toUpperCase()),cmd=e.ctrlKey||e.metaKey;if(e.target.tagName==='INPUT')return;if(e.key==='Enter'&&NET.role&&NET.live&&!e.target.closest?.('button')){e.preventDefault();return chatShow(true)}if(e.key===' '){setSpeed(speed?0:1);e.preventDefault()}else if(cmd&&e.key.toLowerCase()==='z'&&S.phase==='play'){e.preventDefault();act('undo')}else if(bi>=0&&!cmd&&!e.altKey&&!e.repeat&&S.phase==='play')act('build',bi);else if(e.key==='Escape'){if(mode)mode=null;else choose([]);boxMode=false}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'&&S.phase==='play'){e.preventDefault();choose(S.own.flatMap((o,p)=>o===S.me?[p]:[]))}else if('123'.includes(e.key))ratio=[.25,.5,1][e.key-1];else return;ui()});
+addEventListener('keydown',e=>{if(!$('bas').hidden){if(e.key==='Escape')basShow(false);return}if(!$('guide').hidden){if(e.key==='Escape')guide(false);return}
+  if(e.target.closest?.('button')&&e.key===' ')return;const bi=BLD.findIndex(b=>b.tus===e.key.toUpperCase()),cmd=e.ctrlKey||e.metaKey;if(e.target.tagName==='INPUT')return;if(e.key==='Enter'&&NET.role&&NET.live&&!e.target.closest?.('button')){e.preventDefault();return chatShow(true)}if(e.key.toUpperCase()==='G'&&!cmd&&!e.altKey&&S.o)sigMode();else if(e.key===' '){setSpeed(speed?0:1);e.preventDefault()}else if(cmd&&e.key.toLowerCase()==='z'&&S.phase==='play'){e.preventDefault();act('undo')}else if(bi>=0&&!cmd&&!e.altKey&&!e.repeat&&S.phase==='play')act('build',bi);else if(e.key==='Escape'){if(mode)mode=null;else choose([]);boxMode=false}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'&&S.phase==='play'){e.preventDefault();choose(S.own.flatMap((o,p)=>o===S.me?[p]:[]))}else if('123'.includes(e.key))ratio=[.25,.5,1][e.key-1];else return;ui()});
 
 /* ---------- Online: iki kişilik oda ----------
    Odayı kuran tarayıcı oyunu yürütür. Konuk emirlerini yollar, saniyede birkaç kez oyunun durumunu alır.
    Bağlantı PeerJS ile kurulur; aracı hizmet yalnızca iki tarayıcıyı buluşturur. */
 const NET={role:null,live:false,out:[],code:'',dk:20,fk:-1,hk:-1,sentAt:0,seen:0,sig:'',l5:null,note:'',busy:false,sk:[0,0],rv:[0,0],msgs:[],inAt:[]};
-const SURUM=2,ODA='hudut-oda-v1-';
+const SURUM=3,ODA='hudut-oda-v1-';
 const KAPALI=!!window.claude||/claude/.test(location.hostname); // Claude önizlemesi bu tür bağlantılara izin vermez
 const palK=()=>S.phase==='pick'?(NET.role==='host'?NET.fk:NET.role?NET.hk:-1):S.o?S.o.me:-1,pal=k=>k>=0&&!!NET.role&&(NET.live||!!S.o)&&k===palK();
 const netErr={'peer-unavailable':'Bu kodla açık bir oda yok. Kodu ve odanın açık olduğunu kontrol edin.','browser-incompatible':'Bu tarayıcı online oyunu desteklemiyor.',network:'Bağlantı hizmetine ulaşılamadı. İnternetinizi kontrol edin.','server-error':'Bağlantı hizmeti yanıt vermiyor. Biraz sonra yeniden deneyin.'};
@@ -812,7 +822,7 @@ async function netHost(){
         if(back&&NET.held){speed=NET.held;NET.held=0}say(back?'Arkadaşınız geri döndü.':'Arkadaşınız odaya girdi!');beep(660,.2);return netUI()}
       if(NET.conn!==c)return;NET.seen=performance.now();
       if(m.t==='pick'&&S.phase==='pick'&&Number.isInteger(m.k)&&NAT[m.k]&&m.k!==S.me)NET.fk=m.k;
-      if(m.t==='msg')chatIn(m.x);if(m.t==='rov'&&S.o&&S.phase!=='play'&&S.phase!=='pick'){if(!NET.rv[1])say('Arkadaşınız rövanş istiyor!');NET.rv[1]=1;rematch()}
+      if(m.t==='msg')chatIn(m.x);if(m.t==='sig')sigIn(m);if(m.t==='rov'&&S.o&&S.phase!=='play'&&S.phase!=='pick'){if(!NET.rv[1])say('Arkadaşınız rövanş istiyor!');NET.rv[1]=1;rematch()}
       if(m.t==='cmd')remote(m)});
     c.on('close',()=>{if(NET.conn===c)hostLost()});c.on('error',()=>{})})}
 function hostLost(){if(!NET.live)return;NET.live=false;NET.conn=null;if(S.phase==='play'){NET.held=speed||1;speed=0;say('Arkadaşınızın bağlantısı koptu. Aynı bağlantıyla geri dönebilir.')}else netNote('Arkadaşınız ayrıldı, yeniden bekleniyor…');ui()}
@@ -851,6 +861,66 @@ function chatUI(){
 $('chatBtn').onclick=()=>chatShow(!chatOpen);$('chatForm').onsubmit=e=>{e.preventDefault();chatSend($('chatIn').value);$('chatIn').value=''};
 $('chatIn').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();chatShow(false)}});
 $('chatQuick').innerHTML=HAZIR.map((t,i)=>`<button type="button" data-q="${i}">${t}</button>`).join('');on('chatQuick',d=>chatSend(HAZIR[d.q]));
+/* Sinyal: haritada bir yeri işaretler, yalnızca müttefik olan arkadaş görür */
+let sigs=[],sigAt=-1e9,sigInAt=-1e9;
+const sigOk=()=>!!S.o&&S.phase==='play'&&NET.live&&!!S.al[S.o.me];
+function sigMode(){if(!S.o||S.phase!=='play')return;if(!sigOk())return say('Sinyali yalnızca müttefikiniz görür. Önce arkadaşınızla ittifak kurun.');mode=mode==='sig'?null:'sig'}
+function sigSend(x,y){const n=performance.now();mode=null;if(!sigOk())return;if(n-sigAt<1200)return say('Bir saniye bekleyin.');sigAt=n;x=Math.round((x-V.x)/V.s);y=Math.round((y-V.y)/V.s);if(x<0||y<0||x>=W||y>=H)return;post({t:'sig',x,y});sigs.push({x,y,at:n,me:1});beep(880,.12)}
+function sigIn(m){const n=performance.now();if(!sigOk()||!Number.isFinite(m.x)||!Number.isFinite(m.y)||m.x<0||m.y<0||m.x>=W||m.y>=H||n-sigInAt<700)return;sigInAt=n;sigs.push({x:m.x,y:m.y,at:n,me:0});
+  let b=1e9,q=0;for(let p=0;p<M.n;p++){const d=(M.cx[p]-m.x)**2+(M.cy[p]-m.y)**2;if(d<b){b=d;q=p}}say('Müttefikiniz sinyal verdi: '+M.name[q]);beep(880,.15);setTimeout(()=>beep(1175,.2),170)}
+function drawSigs(now){
+  sigs=sigs.filter(s=>now-s.at<6000);for(const s of sigs){const a=Math.max(0,now-s.at),x=s.x*V.s+V.x,y=s.y*V.s+V.y,c=s.me?'#ffffff':'#ff9fd0',in2=x>16&&y>16&&x<vw-16&&y<vh-16;g.globalAlpha=Math.min(1,(6000-a)/900);g.lineCap='round';
+    if(in2){for(let i=0;i<3;i++){const k=((a/1500+i/3)%1);g.globalAlpha=Math.min(1,(6000-a)/900)*(1-k);g.lineWidth=6;g.strokeStyle='#0a2b34';g.beginPath();g.arc(x,y,8+k*46,0,7);g.stroke();g.lineWidth=3.5;g.strokeStyle=c;g.stroke()}
+      g.globalAlpha=Math.min(1,(6000-a)/900);const b=Math.abs(Math.sin(a/260))*9;g.fillStyle=c;g.strokeStyle='#0a2b34';g.lineWidth=2;g.beginPath();g.moveTo(x,y-6-b);g.lineTo(x-11,y-25-b);g.lineTo(x-4,y-25-b);g.lineTo(x-4,y-42-b);g.lineTo(x+4,y-42-b);g.lineTo(x+4,y-25-b);g.lineTo(x+11,y-25-b);g.closePath();g.fill();g.stroke()}
+    else{const t=Math.atan2(y-vh/2,x-vw/2),k=Math.min((vw/2-26)/Math.abs(Math.cos(t)||1e-6),(vh/2-26)/Math.abs(Math.sin(t)||1e-6)),z=1+Math.sin(a/180)*.15;g.save();g.translate(vw/2+Math.cos(t)*k,vh/2+Math.sin(t)*k);g.rotate(t);g.scale(z,z);g.fillStyle=c;g.strokeStyle='#0a2b34';g.lineWidth=2.5;g.beginPath();g.moveTo(17,0);g.lineTo(-10,-14);g.lineTo(-4,0);g.lineTo(-10,14);g.closePath();g.fill();g.stroke();g.restore()}}
+  g.globalAlpha=1}
+$('sig').onclick=()=>{sigMode();ui()};
+/* Başarımlar: yalnızca bu tarayıcıda saklanır. c.v(...) verilen şehirlerin hepsi sizde mi diye bakar */
+const BAS=[
+ ['1914','Balkan Fatihi','Osmanlı ile Selanik, Üsküp, Sofya, Belgrad ve Atina’yı aynı anda elinizde tutun.','balkan14',c=>c.d==='TR'&&c.v('Selanik','Üsküp','Sofya','Belgrad','Atina')],
+ ['1914','Kafkas Kartalı','Osmanlı ile Kars, Batum ve Tiflis’i alın.','kafkas14',c=>c.d==='TR'&&c.v('Kars','Batum','Tiflis')],
+ ['1914','Küçük Dev','Belçika ile 15 eyalete ulaşın.','belcika14',c=>c.d==='BE'&&c.n>=15],
+ ['1914','Adadan Kıtaya','Britanya ile Paris, Brüksel ve Amsterdam’ı alın.','ada14',c=>c.d==='GB'&&c.v('Paris','Brüksel','Amsterdam')],
+ ['1914','Tuna’nın Efendisi','Avusturya-Macaristan ile Viyana, Budapeşte, Belgrad ve Bükreş’i aynı anda tutun.','tuna14',c=>c.d==='AH'&&c.v('Viyana','Budapeşte','Belgrad','Bükreş')],
+ ['1914','İki Cephe','Almanya ile Paris ve Varşova’yı aynı anda tutun.','cephe14',c=>c.d==='DE'&&c.v('Paris','Varşova')],
+ ['1914','Dağların Oğlu','Karadağ ile 10 dakika hayatta kalın.','dag14',c=>c.d==='ME'&&c.n>0&&c.t>=600],
+ ['1914','Yüzler Kulübü 1914','1914 haritasında 100 eyalete ulaşın.','yuz14',c=>c.n>=100],
+ ['1914','Bütün Kıta 1914','1914 haritasının tamamını alın.','fetih14',c=>c.hepsi],
+ ['1936','İki Ateş Arasında','Polonya ile Berlin ve Minsk’i aynı anda tutun.','polonya36',c=>c.d==='PL'&&c.v('Berlin','Minsk')],
+ ['1936','Kar Savaşçısı','Finlandiya ile Petersburg’u alın.','fin36',c=>c.d==='FI'&&c.v('Petersburg')],
+ ['1936','Üç Kapı','Türkiye ile Selanik, Halep ve Batum’u aynı anda tutun.','kapi36',c=>c.d==='TR'&&c.v('Selanik','Halep','Batum')],
+ ['1936','Bizim Deniz','İtalya ile Tiran, Atina, Tunus ve Ajaccio’yu alın.','deniz36',c=>c.d==='IT'&&c.v('Tiran','Atina','Tunus','Ajaccio')],
+ ['1936','Yeşil Ada','İrlanda ile Londra’yı alın.','irlanda36',c=>c.d==='IE'&&c.v('Londra')],
+ ['1936','Baltık Kalesi','Estonya, Letonya veya Litvanya ile 12 eyalete ulaşın.','baltik36',c=>['EE','LV','LT'].includes(c.d)&&c.n>=12],
+ ['1936','Gökyüzü Bizim','Bir oyunda 20 kez başarıyla bombalayın.','hava36',c=>c.h.bom>=20],
+ ['1936','Yüzler Kulübü 1936','1936 haritasında 100 eyalete ulaşın.','yuz36',c=>c.n>=100],
+ ['1936','Bütün Kıta 1936','1936 haritasının tamamını alın.','fetih36',c=>c.hepsi],
+ ['Genel','İlk Adım','İlk eyaletinizi ele geçirin.','ilk',c=>c.h.al>=1],
+ ['Genel','Taç Avcısı','Bir oyunda 5 başkent alın.','tac',c=>c.h.tac>=5],
+ ['Genel','Küllerinden','3 eyalete kadar düştükten sonra 20 eyalete ulaşın.','kul',c=>c.h.dip&&c.n>=20],
+ ['Genel','Yalnız Kurt','Hiç ittifak kurmadan 60 eyalete ulaşın.','kurt',c=>c.kayit&&!c.h.itt&&c.n>=60],
+ ['Genel','Büyük Çarpışma','İki tarafın toplam 500 asker kaybettiği bir savaşta yer alın.','savas',c=>c.b&&c.b.n>=500&&(c.b.a===c.me||c.b.d===c.me)],
+ ['Genel','Demir İrade','Zor seviyede 15 dakika hayatta kalın.','zor',c=>c.zor&&c.n>0&&c.t>=900],
+ ['Genel','Görev Adamı','Altı görevin hepsini tamamlayın.','gorev',c=>GOREV.every(m=>done[m.id])],
+ ['Genel','Dost Kazığı','İlk online maçınızı kazanın.','online1',c=>c.on&&c.win],
+ ['Genel','Odanın Hâkimi','Aynı odada 3 maç kazanın.','online3',c=>c.on&&c.win&&NET.sk[0]>=3]];
+const BKEY='hudut-basarim';let rozet={},btab='1914',toasts=[],toastT=0,basAt=-1;
+try{const o=JSON.parse(localStorage.getItem(BKEY));if(o&&typeof o==='object')rozet=o}catch{}
+function basarim(){ // saniyede bir ve maç bitince bakılır
+  const over=S.phase==='won'||S.phase==='lost',sn=over?-2:S.t|0;if(S.phase==='pick'||sn===basAt&&!over)return;if(over&&basAt===-2)return;basAt=sn;
+  const c={d:S.map==='r'?'':DEVIR[S.map][S.me][0],me:S.me,n:count(S.me),t:S.t,win:S.phase==='won',on:!!S.o,zor:S.diff===2,kayit:!!S.st,h:S.st?.h?.[S.me]||{},b:S.st?.big,v:(...l)=>l.every(t=>S.own[M.name.indexOf(t)]===S.me)};c.hepsi=c.n===M.n;
+  for(const b of BAS)if(!rozet[b[3]]&&(b[0]==='Genel'||b[0]===S.map)&&b[4](c)){
+    try{const o=JSON.parse(localStorage.getItem(BKEY));if(o&&typeof o==='object')rozet={...o,...rozet}}catch{} // başka sekmede kazanılanı ezme
+    if(rozet[b[3]])continue;rozet[b[3]]=Date.now();try{localStorage.setItem(BKEY,JSON.stringify(rozet))}catch{}toasts.push(b);beep(988,.25)}}
+const madalya=on=>`<svg viewBox="0 0 40 48" width="40" height="48" aria-hidden="true"><path d="M10 2h8l5 16h-8zM30 2h-8l-5 16h8z" fill="${on?'#ff6b4a':'#24606c'}"/><circle cx="20" cy="31" r="14" fill="${on?'#ffcf4d':'#1a4a56'}" stroke="${on?'#c98a12':'#2f6b77'}" stroke-width="2.5"/><path d="m20 22 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L20 35.9 14.4 39l1.3-6.2L11 28.5l6.3-.7z" fill="${on?'#fff6d8':'#2f6b77'}"/></svg>`;
+function basUI(){const now=performance.now();if(toasts.length&&now>toastT){toastT=now+5000;const b=toasts.shift();$('toast').innerHTML=madalya(true)+`<span>Başarım kazanıldı<b>${b[1]}</b></span>`;$('toast').hidden=false}else if(now>toastT)$('toast').hidden=true;
+  const n=BAS.filter(b=>rozet[b[3]]).length;txt($('basBtn'),`Başarımlar ${n}/${BAS.length}`)}
+function basPage(){const L=BAS.filter(b=>b[0]===btab),say=t=>{const l=BAS.filter(b=>b[0]===t);return l.filter(b=>rozet[b[3]]).length+'/'+l.length};
+  $('btabs').innerHTML=['1914','1936','Genel'].map(t=>`<button role="tab" data-t="${t}" aria-selected="${t===btab}">${t} <small>${say(t)}</small></button>`).join('');
+  $('blist').innerHTML=L.map(b=>{const t=+rozet[b[3]];return`<div class="${t?'var':''}">${madalya(!!t)}<span><b>${b[1]}</b>${b[2]}${t?`<small>${new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}</small>`:''}</span></div>`}).join('')}
+const basShow=o=>{$('bas').hidden=!o;if(o){basPage();$('bas').scrollTop=0;$('basX').focus({preventScroll:true})}};
+on('btabs',d=>{btab=d.t;basPage()});$('basX').onclick=()=>basShow(false);$('basBtn').onclick=()=>{btab=DEVIR[S.map]?S.map:'Genel';basShow(true)};$('gBas').onclick=$('basBtn').onclick;
+
 /* Maç özeti */
 let wasOver=false;
 const dk=t=>`${t/60|0}:${String(Math.floor(t%60)).padStart(2,'0')}`;
@@ -908,7 +978,7 @@ function connect(){
       if(m.t==='no'){NET.tries=99;return fail(String(m.why||''))}
       if(m.t==='ok'){clearTimeout(NET.timer);NET.tries=0;NET.role='client';NET.live=true;NET.busy=false;document.body.classList.add('net');$('net').hidden=true;S.mis=null;try{history.replaceState(null,'',location.pathname+location.search)}catch{}
         clearInterval(NET.beat);NET.beat=setInterval(()=>{post({t:'ping'});if(NET.live&&performance.now()-NET.seen>15000)lost()},2000);netUI()}
-      if(m.t==='lobi')lobby(m);if(m.t==='s')receive(m);if(m.t==='msg')chatIn(m.x);if(m.t==='bye'){NET.tries=99;NET.live=false;fail('Arkadaşınız odayı kapattı.')}});
+      if(m.t==='lobi')lobby(m);if(m.t==='s')receive(m);if(m.t==='msg')chatIn(m.x);if(m.t==='sig')sigIn(m);if(m.t==='bye'){NET.tries=99;NET.live=false;fail('Arkadaşınız odayı kapattı.')}});
     c.on('close',()=>{if(NET.conn===c)lost()})});
   function lost(){if(NET.peer!==p||!NET.live)return;NET.live=false;speed=0;ui();fail('Arkadaşınızla bağlantı koptu.')}}
 function lobby(m){
